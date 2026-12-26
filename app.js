@@ -47,6 +47,66 @@
   );
   document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
 
+  // Dynamic plan selection for contact form
+  const plans = {
+    concept: {
+      label: "Бесплатный концепт 1-го экрана",
+      title: "Сделаю бесплатный концепт для вашей компании",
+      desc: "Напишите вашу нишу или скиньте текущий сайт — покажу, как он может выглядеть в современном виде.",
+      submit: "Получить концепт",
+      showBadge: false
+    },
+    landing: {
+      label: "Лендинг под ключ — от 25 000 ₽",
+      title: "Обсудить разработку лендинга под ключ",
+      desc: "Оставьте контакты и нишу — согласуем структуру, сроки (2–3 дня после концепта) и зафиксируем цену до старта.",
+      submit: "Обсудить лендинг",
+      showBadge: true
+    },
+    company: {
+      label: "Сайт компании — от 45 000 ₽",
+      title: "Заказать сайт для компании",
+      desc: "Расскажите о задачах, услугах и текущем сайте — предложу структуру разделов, смету и сроки запуска.",
+      submit: "Заказать сайт компании",
+      showBadge: true
+    },
+    support: {
+      label: "Поддержка сайта — 5 000 ₽ / мес",
+      title: "Подключить поддержку сайта",
+      desc: "Скиньте ссылку на текущий сайт и опишите, какие правки нужны регулярно — согласуем формат сопровождения.",
+      submit: "Подключить поддержку",
+      showBadge: true
+    }
+  };
+
+  const planSelect = document.getElementById("leadPlan");
+  const contactTitle = document.getElementById("contactTitle");
+  const contactDesc = document.getElementById("contactDesc");
+  const leadSubmit = document.getElementById("leadSubmit");
+  const planBadge = document.getElementById("selectedPlanBadge");
+  const planNameEl = document.getElementById("selectedPlanName");
+
+  function applyPlan(planKey) {
+    const plan = plans[planKey] || plans.concept;
+    if (planSelect && planSelect.value !== planKey && plans[planKey]) {
+      planSelect.value = planKey;
+    }
+    if (contactTitle) contactTitle.textContent = plan.title;
+    if (contactDesc) contactDesc.textContent = plan.desc;
+    if (leadSubmit) leadSubmit.textContent = plan.submit;
+    if (planBadge && planNameEl) {
+      planNameEl.textContent = plan.label;
+      planBadge.hidden = !plan.showBadge;
+    }
+  }
+
+  document.querySelectorAll("[data-plan]").forEach((el) => {
+    el.addEventListener("click", () => applyPlan(el.dataset.plan));
+  });
+  if (planSelect) {
+    planSelect.addEventListener("change", () => applyPlan(planSelect.value));
+  }
+
   // Toast & Form validation
   const toast = document.getElementById("toast");
   let timer;
@@ -77,6 +137,8 @@
       const name = form.name.value.trim();
       const contact = form.contact.value.trim();
       const niche = form.niche.value.trim();
+      const planKey = planSelect ? planSelect.value : "concept";
+      const planLabel = (plans[planKey] || plans.concept).label;
 
       let valid = true;
       if (name.length < 2) {
@@ -90,12 +152,21 @@
         valid = false;
       }
       if (!valid) {
-        form.querySelector(".is-invalid")?.focus();
+        const firstInvalid = form.querySelector(".is-invalid");
+        if (firstInvalid) {
+          const targetEl = firstInvalid.closest(".field") || firstInvalid;
+          const headerWrap = document.querySelector(".header-wrap");
+          const offset = (headerWrap ? headerWrap.offsetHeight : 76) + 24;
+          const top = targetEl.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+          firstInvalid.focus({ preventScroll: true });
+        }
         return;
       }
 
       const text = [
-        `🚀 Заявка на сайт (${cfg.studioName || "SilentStudio"})`,
+        `🚀 Заявка (${cfg.studioName || "SilentStudio"})`,
+        `Тариф / формат: ${planLabel}`,
         `Имя: ${name}`,
         `Контакт: ${contact}`,
         `Ниша / задача: ${niche || "Не указано"}`
