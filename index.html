@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SilentStudio — Современные сайты для бизнеса за 5–7 дней</title>
+  <meta name="description" content="Разработка быстрых и современных сайтов для клининга, стоматологий, локального бизнеса и услуг. Бесплатный концепт первого экрана до предоплаты." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div class="header-wrap">
+    <header class="header">
+      <div class="header__inner">
+        <a href="#" class="logo">
+          <span class="logo__mark">SS</span>
+          <span data-studio>SilentStudio</span>
+        </a>
+        <nav class="nav" id="nav">
+          <a href="#cases">Кейсы</a>
+          <a href="#pricing">Цены</a>
+          <a href="#process">Этапы</a>
+          <a href="#contact">Обсудить проект</a>
+        </nav>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <a href="#contact" class="btn btn--primary btn--sm">Заказать сайт</a>
+          <button class="burger" id="burger" aria-label="Меню">☰</button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="reveal">
+          <div class="pill"><span class="dot"></span>Беру проекты в работу · Концепт 1-го экрана бесплатно</div>
+          <h1>Делаю сайты, которые <span>приносят заявки</span>, а не просто висят в сети</h1>
+          <p class="hero__lead">
+            Чистый современный дизайн, мгновенная загрузка на телефоне, рабочие калькуляторы и отправка заявок прямо в ваш Telegram. Без конструкторов и переплат агентствам.
+          </p>
+          <div class="hero__cta">
+            <a href="#contact" class="btn btn--primary">Получить бесплатный концепт</a>
+            <a href="#cases" class="btn btn--ghost">Смотреть живые кейсы</a>
+          </div>
+          <div class="metrics">
+            <div class="metric">
+              <strong>5–7 дней</strong>
+              <span>Средний срок запуска лендинга</span>
+            </div>
+            <div class="metric">
+              <strong>95+ / 100</strong>
+              <span>Скорость загрузки без тяжелых шаблонов</span>
+            </div>
+            <div class="metric">
+              <strong>0 ₽ до концепта</strong>
+              <span>Сначала показываю живой прототип</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cases">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">Портфолио</span>
+            <h2>Живые интерактивные проекты</h2>
+          </div>
+          <p>Каждый проект можно открыть, покликать калькуляторы, проверить на телефоне и оценить скорость.</p>
+        </div>
+
+        <div class="cases">
+          <article class="case-card reveal">
+            <div class="case-card__img">
+              <img src="cleaning-preview.jpg" alt="Превью сайта клининговой компании ЧистоДом" />
+            </div>
+            <div class="case-card__body">
+              <div class="case-tag">Клининг · Локальный сервис</div>
+              <h3>ЧистоДом — премиальный клининг</h3>
+              <p>Сайт с онлайн-калькулятором цены (ввод площади + ползунок + допы), липкой панелью итога на мобильных, чек-листом по комнатам и заявками в Telegram.</p>
+              <div class="case-features">
+                <span class="chip">Калькулятор цены</span>
+                <span class="chip">Bento-витрина</span>
+                <span class="chip">Telegram-заявки</span>
+              </div>
+              <a href="https://flo777kjw.github.io/chistodom-demo/" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Открыть живой сайт ↗</a>
+            </div>
+          </article>
+
+          <article class="case-card reveal" data-delay="100">
+            <div class="case-card__img">
+              <img src="dental-preview.jpg" alt="Превью сайта стоматологической клиники ДентаЛюкс" />
+            </div>
+            <div class="case-card__body">
+              <div class="case-tag">Медицина · Стоматология</div>
+              <h3>ДентаЛюкс — цифровая стоматология</h3>
+              <p>Современный сайт клиники: интерактивный прайс по 4 направлениям, запись к конкретному врачу, блок медлицензии РФ и высокая читаемость на всех экранах.</p>
+              <div class="case-features">
+                <span class="chip">Интерактивный прайс</span>
+                <span class="chip">Карточки врачей</span>
+                <span class="chip">Блок лицензий РФ</span>
+              </div>
+              <a href="https://flo777kjw.github.io/dentalux-demo/" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Открыть живой сайт ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">Тарифы</span>
+            <h2>Понятные цены без скрытых доплат</h2>
+          </div>
+          <p>Стоимость фиксируется до старта работ. Оплата поэтапная: 50% после утверждения концепта, 50% при сдаче.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="case-tag">Быстрый старт</div>
+            <h3>Лендинг под ключ</h3>
+            <div class="price-num">от 25 000 ₽</div>
+            <p>Для клининга, ремонта, услуг, салонов и запуска рекламы.</p>
+            <ul class="ul">
+              <li>✓ Уникальный дизайн и адаптив под телефоны</li>
+              <li>✓ Калькулятор или прайс + квиз/форма</li>
+              <li>✓ Отправка заявок в Telegram / почту</li>
+              <li>✓ Подключение домена, SSL и Яндекс Метрики</li>
+            </ul>
+            <a href="#contact" class="btn btn--ghost">Обсудить лендинг</a>
+          </article>
+
+          <article class="card card--accent reveal" data-delay="80">
+            <div class="case-tag">Оптимальный выбор</div>
+            <h3>Сайт компании</h3>
+            <div class="price-num">от 45 000 ₽</div>
+            <p>Для клиник, студий, производств и B2B-компаний.</p>
+            <ul class="ul">
+              <li>✓ Многосекционная структура + каталог / врачи</li>
+              <li>✓ Базовая SEO-разметка под Яндекс и Google</li>
+              <li>✓ Блоки лицензий, отзывов, кейсов и FAQ</li>
+              <li>✓ Плавные анимации и высокая скорость 95+</li>
+            </ul>
+            <a href="#contact" class="btn btn--primary">Заказать сайт компании</a>
+          </article>
+
+          <article class="card reveal" data-delay="160">
+            <div class="case-tag">Спокойствие</div>
+            <h3>Поддержка сайта</h3>
+            <div class="price-num">5 000 ₽ / мес</div>
+            <p>Обновления цен, акций, фото и контроль работы форм.</p>
+            <ul class="ul">
+              <li>✓ Оперативные правки текстов и прайса</li>
+              <li>✓ Добавление новых кейсов и отзывов</li>
+              <li>✓ Контроль домена, SSL и заявок в Telegram</li>
+              <li>✓ Приоритетная связь напрямую</li>
+            </ul>
+            <a href="#contact" class="btn btn--ghost">Подключить поддержку</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">Как работаем</span>
+            <h2>4 шага без лишней бюрократии</h2>
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="card reveal">
+            <div class="step-num">01 / КОНЦЕПТ</div>
+            <h3>Живой прототип</h3>
+            <p>Изучаю ваш бизнес и показываю готовый концепт первого экрана до оплаты.</p>
+          </div>
+          <div class="card reveal" data-delay="60">
+            <div class="step-num">02 / СБОРКА</div>
+            <h3>Дизайн и код</h3>
+            <p>Собираю полный сайт, калькулятор, формы и адаптив под смартфоны за 5–7 дней.</p>
+          </div>
+          <div class="card reveal" data-delay="120">
+            <div class="step-num">03 / ЗАПУСК</div>
+            <h3>Домен и заявки</h3>
+            <p>Подключаю ваш домен, HTTPS, Яндекс Метрику и мгновенные заявки в Telegram.</p>
+          </div>
+          <div class="card reveal" data-delay="180">
+            <div class="step-num">04 / СДАЧА</div>
+            <h3>Передача прав</h3>
+            <p>Передаю весь код и доступы. Остаюсь на связи для правок и развития сайта.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div>
+            <span class="eyebrow">Связаться</span>
+            <h2>Сделаю бесплатный концепт для вашей компании</h2>
+            <p>Напишите вашу нишу или скиньте текущий сайт — покажу, как он может выглядеть в современном виде.</p>
+            <div class="contact-links">
+              <a data-tg-link href="https://t.me/silentstudio_web" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Написать в Telegram</a>
+              <a data-email-link href="mailto:sadyrev.art@gmail.com" class="btn btn--ghost btn--sm">sadyrev.art@gmail.com</a>
+            </div>
+          </div>
+
+          <form class="form" id="leadForm" novalidate>
+            <div class="field">
+              <label for="leadName" class="field__label">Ваше имя *</label>
+              <input type="text" id="leadName" name="name" class="input" placeholder="Например, Алексей" autocomplete="name" required />
+              <span class="field__error" id="nameError" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="leadContact" class="field__label">Telegram или телефон *</label>
+              <input type="text" id="leadContact" name="contact" class="input" placeholder="@username или +7 (999) 123-45-67" required />
+              <span class="field__error" id="contactError" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="leadNiche" class="field__label">Ниша или ссылка на текущий сайт</label>
+              <input type="text" id="leadNiche" name="niche" class="input" placeholder="Например, клининг в Москве / site.ru" />
+            </div>
+            <button type="submit" class="btn btn--primary">Получить концепт</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>© 2026 <span data-studio>SilentStudio</span> · Разработка сайтов для бизнеса</div>
+      <a data-email-link href="mailto:sadyrev.art@gmail.com">sadyrev.art@gmail.com</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
