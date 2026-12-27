@@ -151,9 +151,9 @@
     },
     company: {
       label: "Сайт компании — от 30 000 ₽",
-      title: "Заказать сайт для компании",
-      desc: "Расскажите о задачах, услугах и текущем сайте — предложу структуру разделов, смету и сроки запуска.",
-      submit: "Заказать сайт компании",
+      title: "Обсудить сайт для компании",
+      desc: "Расскажите о задачах, услугах и текущем сайте — предложу структуру разделов, смету и сроки запуска (5–7 дней после концепта).",
+      submit: "Обсудить сайт компании",
       showBadge: true
     },
     support: {
@@ -263,21 +263,43 @@
       btn.textContent = "Отправляем...";
 
       try {
-        if (cfg.telegramBotToken && cfg.telegramChatId) {
-          const res = await fetch(`https://api.telegram.org/bot${cfg.telegramBotToken}/sendMessage`, {
+        if (cfg.web3formsKey) {
+          const res = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ chat_id: cfg.telegramChatId, text })
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: cfg.web3formsKey,
+              subject: `Новая заявка (${cfg.studioName || "SilentStudio"}) — ${planLabel}`,
+              from_name: name,
+              message: text
+            })
           });
-          if (!res.ok) throw new Error("Telegram error");
-          showToast("Заявка получена! Отвечу в течение часа.");
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.success === false) throw new Error("Web3Forms error");
+          showToast("Заявка принята! Отвечу в течение пары часов.");
+          form.reset();
+        } else if (cfg.formEndpoint) {
+          const res = await fetch(cfg.formEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              studio: cfg.studioName || "SilentStudio",
+              plan: planLabel,
+              name,
+              contact,
+              niche: niche || ""
+            })
+          });
+          if (!res.ok) throw new Error("Endpoint error");
+          showToast("Заявка принята! Отвечу в течение пары часов.");
+          form.reset();
         } else {
           window.open(`${tgUrl}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-          showToast("Открыл Telegram с готовым текстом заявки.");
+          showToast("Открыл Telegram с готовым текстом — просто отправьте сообщение в чате.");
+          form.reset();
         }
-        form.reset();
       } catch {
-        showToast("Не удалось отправить. Напишите напрямую в Telegram.");
+        showToast("Не удалось отправить форму. Напишите напрямую в Telegram.");
       } finally {
         btn.disabled = false;
         btn.textContent = oldText;
