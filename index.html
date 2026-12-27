@@ -16,7 +16,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <div class="bg-scene" aria-hidden="true">
@@ -190,7 +190,7 @@
             <ul class="ul">
               <li><span>✓</span> 1 страница (5–8 блоков) и адаптив под смартфоны</li>
               <li><span>✓</span> 1 интерактивный блок: калькулятор до 5–7 параметров, прайс или квиз (сложные расчёты отдельно)</li>
-              <li><span>✓</span> Форма заявки в Telegram или на почту + Яндекс Метрика</li>
+              <li><span>✓</span> Форма заявки в Telegram или на почту, базовая SEO-разметка и Яндекс Метрика</li>
               <li><span>✓</span> Публикация и бесплатный HTTPS/SSL; домен на ваше имя (~200–500 ₽/год регистратору)</li>
               <li><span>✓</span> 2 круга правок по утверждённому концепту</li>
             </ul>
@@ -283,7 +283,7 @@
             </div>
             <div class="pillar">
               <strong>Понятные условия</strong>
-              <span>Оплата поэтапно 50/50, при необходимости оформляю чек самозанятого и простой договор.</span>
+              <span>Оплата поэтапно 50/50, выдаю чек самозанятого по каждой оплате и при необходимости оформляю простой договор.</span>
             </div>
             <div class="pillar">
               <strong>Гарантия 14 дней</strong>
@@ -312,12 +312,12 @@
 
           <details class="faq-item">
             <summary>Как проходит оплата и есть ли договор с чеком?</summary>
-            <div class="faq-item__body">Оплата поэтапная: 50% после утверждения бесплатного концепта первого экрана и 50% при сдаче готового сайта. Возможен перевод на карту или по СБП; при необходимости оформляю чек самозанятого и простой договор.</div>
+            <div class="faq-item__body">Оплата поэтапная: 50% после утверждения бесплатного концепта первого экрана и 50% при сдаче готового сайта. Возможен перевод на карту или по СБП — выдаю чек самозанятого по каждой оплате, при необходимости оформляю простой договор.</div>
           </details>
 
           <details class="faq-item">
             <summary>Как менять цены, фото и тексты без конструктора?</summary>
-            <div class="faq-item__body">Два варианта на выбор: отдавать правки мне в рамках поддержки за 3 000 ₽/мес (до 5 обновлений в месяц) или менять тексты и цены самостоятельно по простой пошаговой инструкции, которую я передам вместе с сайтом.</div>
+            <div class="faq-item__body">Два варианта на выбор: отдавать правки мне в рамках поддержки за 3 000 ₽/мес (до 5 мелких обновлений или до 3 часов работы в месяц) или менять тексты и цены самостоятельно по простой пошаговой инструкции, которую я передам вместе с сайтом.</div>
           </details>
 
           <details class="faq-item">
@@ -327,7 +327,7 @@
 
           <details class="faq-item">
             <summary>Входит ли SEO и когда сайт появится в Яндексе?</summary>
-            <div class="faq-item__body">В разработку входит базовая SEO-подготовка: правильные заголовки H1–H3, meta-теги, чистая быстрая вёрстка, robots.txt, sitemap.xml и подключение Яндекс Метрики. Переиндексация обычно занимает 1–2 недели, а органический рост в локальном поиске — 1–3 месяца. Ежемесячное SEO-продвижение и реклама (Яндекс Директ) — отдельные услуги.</div>
+            <div class="faq-item__body">В разработку входит базовая SEO-подготовка: правильные заголовки H1–H3, meta-теги, чистая быстрая вёрстка, robots.txt, sitemap.xml и подключение Яндекс Метрики. Индексация (или переиндексация) обычно занимает 1–2 недели, а органический рост в локальном поиске — 1–3 месяца. Ежемесячное SEO-продвижение и реклама (Яндекс Директ) — отдельные услуги.</div>
           </details>
 
           <details class="faq-item">
@@ -357,6 +357,7 @@
           </div>
 
           <form class="form" id="leadForm" novalidate>
+            <input type="checkbox" name="botcheck" class="hidden-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="field">
               <label for="leadPlan" class="field__label">Выбранный тариф / формат</label>
               <select id="leadPlan" name="plan" class="input select-input">
@@ -381,6 +382,7 @@
               <input type="text" id="leadNiche" name="niche" class="input" placeholder="Например, стоматология в Новосибирске / site.ru" />
             </div>
             <button type="submit" class="btn btn--primary" id="leadSubmit">Получить концепт</button>
+            <div class="form__status" id="formStatus" role="status" aria-live="polite" hidden></div>
             <p class="form__consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных в соответствии с <a href="privacy.html">политикой конфиденциальности</a>.</p>
           </form>
         </div>
@@ -401,7 +403,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=4"></script>
-  <script src="app.js?v=5"></script>
+  <script src="config.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

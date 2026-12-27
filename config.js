@@ -1,10 +1,8 @@
 // Конфигурация SilentStudio
-// Чтобы заявки с формы улетали прямо на почту без редиректа в Telegram,
-// укажите бесплатный access_key от web3forms.com в web3formsKey или свой webhook URL в formEndpoint.
+// Вставьте сюда бесплатный access_key с https://web3forms.com (привязанный к sadyrev.art@gmail.com)
 window.STUDIO_CONFIG = {
   studioName: "SilentStudio",
   telegramUsername: "silentstudio_web",
   email: "sadyrev.art@gmail.com",
-  web3formsKey: "",
-  formEndpoint: ""
+  web3formsKey: "YOUR_WEB3FORMS_ACCESS_KEY"
 };

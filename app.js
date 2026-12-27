@@ -208,18 +208,58 @@
   if (form) {
     const nameErr = document.getElementById("nameError");
     const contactErr = document.getElementById("contactError");
+    const statusBox = document.getElementById("formStatus");
+
+    function clearStatus() {
+      if (!statusBox) return;
+      statusBox.hidden = true;
+      statusBox.className = "form__status";
+      statusBox.textContent = "";
+    }
+
+    function showStatusOk(message) {
+      if (!statusBox) return;
+      statusBox.className = "form__status form__status--ok";
+      statusBox.textContent = message;
+      statusBox.hidden = false;
+    }
+
+    function showStatusError(message, fallbackText) {
+      if (!statusBox) return;
+      statusBox.className = "form__status form__status--err";
+      statusBox.textContent = "";
+      const p = document.createElement("div");
+      p.textContent = message;
+      const link = document.createElement("a");
+      link.href = `${tgUrl}?text=${encodeURIComponent(fallbackText)}`;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.className = "btn btn--ghost btn--sm";
+      link.textContent = "Написать в Telegram";
+      statusBox.append(p, link);
+      statusBox.hidden = false;
+    }
 
     form.name.addEventListener("input", () => {
       form.name.classList.remove("is-invalid");
       nameErr.textContent = "";
+      clearStatus();
     });
     form.contact.addEventListener("input", () => {
       form.contact.classList.remove("is-invalid");
       contactErr.textContent = "";
+      clearStatus();
     });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      clearStatus();
+
+      // Honeypot anti-spam check
+      if (form.botcheck && form.botcheck.checked) {
+        return;
+      }
+
       const name = form.name.value.trim();
       const contact = form.contact.value.trim();
       const niche = form.niche.value.trim();
@@ -257,49 +297,42 @@
         `Ниша / задача: ${niche || "Не указано"}`
       ].join("\n");
 
+      const accessKey = (cfg.web3formsKey || "").trim();
+      if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
+        showStatusError(
+          "Онлайн-форма временно не подключена. Отправьте заявку напрямую в Telegram — текст уже заполнен:",
+          text
+        );
+        return;
+      }
+
       const btn = form.querySelector("button[type='submit']");
       const oldText = btn.textContent;
       btn.disabled = true;
       btn.textContent = "Отправляем...";
 
       try {
-        if (cfg.web3formsKey) {
-          const res = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({
-              access_key: cfg.web3formsKey,
-              subject: `Новая заявка (${cfg.studioName || "SilentStudio"}) — ${planLabel}`,
-              from_name: name,
-              message: text
-            })
-          });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok || data.success === false) throw new Error("Web3Forms error");
-          showToast("Заявка принята! Отвечу в течение пары часов.");
-          form.reset();
-        } else if (cfg.formEndpoint) {
-          const res = await fetch(cfg.formEndpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({
-              studio: cfg.studioName || "SilentStudio",
-              plan: planLabel,
-              name,
-              contact,
-              niche: niche || ""
-            })
-          });
-          if (!res.ok) throw new Error("Endpoint error");
-          showToast("Заявка принята! Отвечу в течение пары часов.");
-          form.reset();
-        } else {
-          window.open(`${tgUrl}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-          showToast("Открыл Telegram с готовым текстом — просто отправьте сообщение в чате.");
-          form.reset();
-        }
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject: `Новая заявка (${cfg.studioName || "SilentStudio"}) — ${planLabel}`,
+            from_name: name,
+            botcheck: false,
+            message: text
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) throw new Error("Web3Forms error");
+        showStatusOk("Заявка принята! Свяжусь с вами в течение пары часов.");
+        showToast("Заявка принята! Отвечу в течение пары часов.");
+        form.reset();
       } catch {
-        showToast("Не удалось отправить форму. Напишите напрямую в Telegram.");
+        showStatusError(
+          "Не удалось отправить заявку через форму. Напишите напрямую в Telegram — ваш текст уже подготовлен:",
+          text
+        );
       } finally {
         btn.disabled = false;
         btn.textContent = oldText;

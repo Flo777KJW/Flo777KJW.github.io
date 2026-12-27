@@ -814,6 +814,36 @@ button, input, textarea, select { font: inherit; }
 }
 .form__consent a:hover { color: #fff; }
 
+.hidden-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.form__status {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  line-height: 1.5;
+  display: grid;
+  gap: 10px;
+}
+.form__status[hidden] { display: none; }
+.form__status--ok {
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  color: #d1fae5;
+}
+.form__status--err {
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.38);
+  color: #fecaca;
+}
+.form__status .btn { justify-self: start; }
+
 /* Legal page (privacy.html) */
 .legal-page { padding: 54px 0 78px; }
 .legal-card {
