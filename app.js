@@ -325,8 +325,8 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || data.success === false) throw new Error("Web3Forms error");
-        showStatusOk("Заявка принята! Свяжусь с вами в течение пары часов.");
-        showToast("Заявка принята! Отвечу в течение пары часов.");
+        showStatusOk("Заявка принята! Свяжусь с вами в течение рабочего дня.");
+        showToast("Заявка принята! Отвечу в течение рабочего дня.");
         form.reset();
       } catch {
         showStatusError(
