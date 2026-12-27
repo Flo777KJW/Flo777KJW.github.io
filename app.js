@@ -48,15 +48,47 @@
     );
   }
 
-  // Cursor spotlight glow on cards
+  // Cursor spotlight glow & subtle 3D tilt on demo cards (RAF-throttled)
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!prefersReduced && window.matchMedia("(pointer: fine)").matches) {
     document.querySelectorAll(".spotlight").forEach((card) => {
+      const isCaseCard = card.classList.contains("case-card");
+      let rafId = 0;
+      let lastX = 0;
+      let lastY = 0;
+
       card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          const rect = card.getBoundingClientRect();
+          const x = lastX - rect.left;
+          const y = lastY - rect.top;
+          card.style.setProperty("--mx", `${x}px`);
+          card.style.setProperty("--my", `${y}px`);
+          if (isCaseCard && rect.width > 0 && rect.height > 0) {
+            const nx = (x / rect.width - 0.5) * 2;
+            const ny = (y / rect.height - 0.5) * 2;
+            card.classList.add("is-tilting");
+            card.style.setProperty("--rx", `${(-ny * 2.2).toFixed(2)}deg`);
+            card.style.setProperty("--ry", `${(nx * 2.2).toFixed(2)}deg`);
+          }
+        });
       });
+
+      if (isCaseCard) {
+        card.addEventListener("pointerleave", () => {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          card.classList.remove("is-tilting");
+          card.style.setProperty("--rx", "0deg");
+          card.style.setProperty("--ry", "0deg");
+        });
+      }
     });
   }
 
@@ -65,8 +97,14 @@
     (entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
-          e.target.style.transitionDelay = `${Number(e.target.dataset.delay || 0)}ms`;
+          const delay = Number(e.target.dataset.delay || 0);
+          if (delay) e.target.style.transitionDelay = `${delay}ms`;
           e.target.classList.add("is-visible");
+          if (delay) {
+            setTimeout(() => {
+              e.target.style.transitionDelay = "";
+            }, delay + 750);
+          }
           obs.unobserve(e.target);
         }
       });
