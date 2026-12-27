@@ -133,6 +133,85 @@
     sections.forEach((s) => secObs.observe(s));
   }
 
+  // Smooth FAQ accordion animation (works in Firefox/Zen, Chrome, Safari)
+  document.querySelectorAll(".faq-item").forEach((details) => {
+    const summary = details.querySelector("summary");
+    const body = details.querySelector(".faq-item__body");
+    if (!summary || !body) return;
+
+    let anim = null;
+    let bodyAnim = null;
+    let isClosing = false;
+    let isExpanding = false;
+
+    summary.addEventListener("click", (e) => {
+      if (prefersReduced || typeof details.animate !== "function") return;
+      e.preventDefault();
+
+      if (isClosing || !details.open) {
+        // Open
+        if (anim) anim.cancel();
+        if (bodyAnim) bodyAnim.cancel();
+        isClosing = false;
+        isExpanding = true;
+
+        const borderY = details.offsetHeight - details.clientHeight;
+        const startH = details.offsetHeight;
+        details.open = true;
+        const endH = summary.offsetHeight + body.offsetHeight + borderY;
+
+        anim = details.animate(
+          { height: [`${startH}px`, `${endH}px`] },
+          { duration: 320, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+        );
+        bodyAnim = body.animate(
+          { opacity: [0, 1], transform: ["translateY(-6px)", "translateY(0)"] },
+          { duration: 280, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+        );
+
+        anim.onfinish = () => {
+          details.style.height = "";
+          anim = null;
+          bodyAnim = null;
+          isExpanding = false;
+        };
+        anim.oncancel = () => {
+          isExpanding = false;
+        };
+      } else if (isExpanding || details.open) {
+        // Close
+        if (anim) anim.cancel();
+        if (bodyAnim) bodyAnim.cancel();
+        isExpanding = false;
+        isClosing = true;
+
+        const borderY = details.offsetHeight - details.clientHeight;
+        const startH = details.offsetHeight;
+        const endH = summary.offsetHeight + borderY;
+
+        anim = details.animate(
+          { height: [`${startH}px`, `${endH}px`] },
+          { duration: 260, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+        );
+        bodyAnim = body.animate(
+          { opacity: [1, 0], transform: ["translateY(0)", "translateY(-6px)"] },
+          { duration: 200, easing: "ease-out" }
+        );
+
+        anim.onfinish = () => {
+          details.open = false;
+          details.style.height = "";
+          anim = null;
+          bodyAnim = null;
+          isClosing = false;
+        };
+        anim.oncancel = () => {
+          isClosing = false;
+        };
+      }
+    });
+  });
+
   // Dynamic plan selection for contact form
   const plans = {
     concept: {
