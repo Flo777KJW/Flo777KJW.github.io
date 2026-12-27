@@ -8,14 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <div class="bg-scene" aria-hidden="true">
     <div class="bg-grid"></div>
     <div class="orb orb--1"></div>
     <div class="orb orb--2"></div>
-    <div class="orb orb--3"></div>
   </div>
 
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -29,10 +28,9 @@
         </a>
         <nav class="nav" id="nav" aria-label="Основная навигация">
           <a href="#cases">Демо-проекты</a>
-          <a href="#benefits">Преимущества</a>
           <a href="#pricing">Цены</a>
           <a href="#process">Этапы</a>
-          <a href="#faq">Вопросы</a>
+          <a href="#contact">Обсудить проект</a>
         </nav>
         <div class="header__actions">
           <a href="#contact" class="btn btn--primary btn--sm" data-plan="concept">Бесплатный концепт</a>
@@ -47,65 +45,26 @@
   <main>
     <section class="hero">
       <div class="container">
-        <div class="hero__grid">
-          <div class="hero__content">
-            <div class="pill hero-anim" style="--d:0ms">
-              <span class="dot"></span>
-              <span>Беру проекты в работу · Концепт 1-го экрана бесплатно</span>
-            </div>
-
-            <h1 class="hero-anim" style="--d:80ms">
-              Сайты, которые <span class="text-gradient">вызывают доверие</span> с первой секунды
-            </h1>
-
-            <p class="hero__lead hero-anim" style="--d:160ms">
-              Обновляю устаревшие сайты и собираю новые под ключ: аккуратный дизайн, удобная версия под телефон, интерактивный прайс или калькулятор и заявки прямо в Telegram.
-            </p>
-
-            <div class="hero__cta hero-anim" style="--d:240ms">
-              <a href="#contact" class="btn btn--primary btn--lg" data-plan="concept">
-                <span>Получить бесплатный концепт</span>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-              <a href="#cases" class="btn btn--ghost btn--lg">Смотреть демо-проекты</a>
-            </div>
+        <div class="hero__inner">
+          <div class="pill hero-anim" style="--d:0ms">
+            <span class="dot"></span>
+            <span>Беру проекты в работу · Концепт 1-го экрана бесплатно</span>
           </div>
 
-          <div class="hero__visual hero-anim" style="--d:180ms">
-            <div class="showcase" id="heroShowcase">
-              <div class="showcase__top">
-                <div class="showcase__dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="showcase__tabs" role="tablist" aria-label="Переключатель демо-проектов">
-                  <button type="button" class="showcase__tab is-active" data-demo="dental" role="tab" aria-selected="true">Стоматология</button>
-                  <button type="button" class="showcase__tab" data-demo="cleaning" role="tab" aria-selected="false">Клининг</button>
-                </div>
-                <a id="showcaseLink" href="https://flo777kjw.github.io/dentalux-demo/" target="_blank" rel="noopener" class="showcase__ext" title="Открыть демо в новой вкладке">↗</a>
-              </div>
-              <div class="showcase__screen">
-                <img id="showcaseImg" src="dental-preview.png" alt="Превью демо-сайта ДентаЛюкс" />
-                <div class="showcase__overlay">
-                  <span class="showcase__tag" id="showcaseTag">Демо · ДентаЛюкс</span>
-                  <a id="showcaseOpenBtn" href="https://flo777kjw.github.io/dentalux-demo/" target="_blank" rel="noopener" class="btn btn--glass btn--sm">Открыть вживую ↗</a>
-                </div>
-              </div>
-            </div>
+          <h1 class="hero-anim" style="--d:80ms">
+            Сайты для бизнеса, которые <span class="text-gradient">вызывают доверие</span> с первой секунды
+          </h1>
 
-            <div class="float-badge float-badge--1">
-              <span class="float-badge__dot"></span>
-              <div>
-                <strong>0 ₽ до концепта</strong>
-                <span>Сначала живой прототип</span>
-              </div>
-            </div>
-            <div class="float-badge float-badge--2">
-              <span class="float-badge__icon">⚡</span>
-              <div>
-                <strong>2–3 дня</strong>
-                <span>Сборка лендинга</span>
-              </div>
-            </div>
+          <p class="hero__lead hero-anim" style="--d:160ms">
+            Чистый современный дизайн, удобная версия под телефон, интерактивный прайс или калькулятор и заявки прямо в Telegram. Без конструкторов и переплат агентствам.
+          </p>
+
+          <div class="hero__cta hero-anim" style="--d:240ms">
+            <a href="#contact" class="btn btn--primary btn--lg" data-plan="concept">
+              <span>Получить бесплатный концепт</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#cases" class="btn btn--ghost btn--lg">Смотреть демо-проекты</a>
           </div>
         </div>
 
@@ -126,27 +85,6 @@
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Стоматологии</span><i>•</i>
-        <span>Клининговые компании</span><i>•</i>
-        <span>Медицинские центры</span><i>•</i>
-        <span>Локальные услуги</span><i>•</i>
-        <span>Ремонт и отделка</span><i>•</i>
-        <span>Салоны и студии</span><i>•</i>
-        <span>Адаптив под смартфоны</span><i>•</i>
-        <span>Чистый код без конструкторов</span><i>•</i>
-        <span>Стоматологии</span><i>•</i>
-        <span>Клининговые компании</span><i>•</i>
-        <span>Медицинские центры</span><i>•</i>
-        <span>Локальные услуги</span><i>•</i>
-        <span>Ремонт и отделка</span><i>•</i>
-        <span>Салоны и студии</span><i>•</i>
-        <span>Адаптив под смартфоны</span><i>•</i>
-        <span>Чистый код без конструкторов</span><i>•</i>
-      </div>
-    </div>
-
     <section class="section" id="cases">
       <div class="container">
         <div class="section__head reveal">
@@ -154,7 +92,7 @@
             <span class="eyebrow">Демо-проекты</span>
             <h2>Интерактивные демо-сайты</h2>
           </div>
-          <p>Демонстрационные проекты для примера структуры, дизайна и интерактивных блоков. Каждый можно открыть, покликать и проверить на телефоне.</p>
+          <p>Демонстрационные проекты для примера структуры, дизайна и интерактивных блоков. Каждый можно открыть и проверить на телефоне.</p>
         </div>
 
         <div class="cases">
@@ -202,7 +140,7 @@
               <p>Демо-сайт с онлайн-калькулятором цены (ввод площади + ползунок + допы), липкой панелью итога на мобильных, чек-листом по комнатам и формой заявки.</p>
               <div class="case-features">
                 <span class="chip">Калькулятор цены</span>
-                <span class="chip">Bento-витрина</span>
+                <span class="chip">Чек-лист уборки</span>
                 <span class="chip">Интеграция Telegram</span>
               </div>
               <div class="case-card__foot">
@@ -210,41 +148,6 @@
                 <a href="#contact" class="btn btn--ghost btn--sm" data-plan="concept">Хочу похожий</a>
               </div>
             </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="benefits">
-      <div class="container">
-        <div class="section__head reveal">
-          <div>
-            <span class="eyebrow">Почему обновляют сайт</span>
-            <h2>Что меняется после редизайна</h2>
-          </div>
-          <p>Старый сайт отпугивает клиентов с телефона ещё до звонка. Убираю визуальный шум и делаю понятный путь до заявки.</p>
-        </div>
-
-        <div class="bento">
-          <article class="bento-card bento-card--wide spotlight reveal">
-            <div class="bento-icon">📱</div>
-            <h3>Удобно с телефона — без зума и мелких таблиц</h3>
-            <p>Больше 70% клиентов открывают сайт с мобильного из 2ГИС, Яндекс Карт и поиска. Крупные кнопки, читаемый прайс, удобная запись в 2 касания.</p>
-          </article>
-          <article class="bento-card spotlight reveal" data-delay="70">
-            <div class="bento-icon">🧮</div>
-            <h3>Интерактив вместо сухих PDF</h3>
-            <p>Калькулятор стоимости или удобный прайс с вкладками удерживают внимание и сразу отвечают на главный вопрос «сколько стоит».</p>
-          </article>
-          <article class="bento-card spotlight reveal" data-delay="120">
-            <div class="bento-icon">⚡</div>
-            <h3>Чистый код без конструкторов</h3>
-            <p>Никаких тяжёлых шаблонов и лишних подписок. Страница открывается мгновенно, а весь код принадлежит вам.</p>
-          </article>
-          <article class="bento-card bento-card--wide spotlight reveal" data-delay="170">
-            <div class="bento-icon">🛡️</div>
-            <h3>Без риска на старте</h3>
-            <p>Сначала делаю бесплатный живой концепт первого экрана именно под вашу компанию — с вашими услугами и контактами. Оплата только если результат нравится.</p>
           </article>
         </div>
       </div>
@@ -318,7 +221,7 @@
           </div>
           <p>Понятный процесс от первого сообщения до готового сайта на вашем домене.</p>
         </div>
-        <div class="grid-4 process-grid">
+        <div class="grid-4">
           <div class="card spotlight reveal">
             <div class="step-num">01 / КОНЦЕПТ</div>
             <h3>Живой прототип</h3>
@@ -338,59 +241,6 @@
             <div class="step-num">04 / СДАЧА</div>
             <h3>Передача прав</h3>
             <p>Передаю весь код и доступы. Остаюсь на связи для правок и развития сайта.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="faq">
-      <div class="container">
-        <div class="section__head reveal">
-          <div>
-            <span class="eyebrow">Частые вопросы</span>
-            <h2>Коротко о главном</h2>
-          </div>
-        </div>
-
-        <div class="faq-list">
-          <div class="faq-item reveal">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>Что если бесплатный концепт мне не понравится?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a">
-              <div><p>Ничего страшного — вы ничего не платите и ничем не обязаны. Концепт нужен именно для того, чтобы вы спокойно увидели стиль и уровень работы до оплаты.</p></div>
-            </div>
-          </div>
-
-          <div class="faq-item reveal" data-delay="60">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>Можно ли обновить текущий сайт на нашем домене без потери позиций?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a">
-              <div><p>Да. Новый сайт подключается к вашему действующему домену с сохранением основных заголовков, метатегов и структуры адресов, чтобы не просесть в поиске.</p></div>
-            </div>
-          </div>
-
-          <div class="faq-item reveal" data-delay="120">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>Как проходит оплата?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a">
-              <div><p>50% после утверждения бесплатного концепта и фиксации цены, оставшиеся 50% — после того как вы проверите готовый сайт перед передачей всех файлов и переносом на домен.</p></div>
-            </div>
-          </div>
-
-          <div class="faq-item reveal" data-delay="180">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>Нужно ли мне самому разбираться в хостинге и доменах?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a">
-              <div><p>Нет, помогу подключить ваш домен, настроить SSL-сертификат (HTTPS) и отправку заявок в Telegram или на почту. Расходы на сам домен и платный хостинг при необходимости оплачиваются отдельно напрямую регистратору.</p></div>
-            </div>
           </div>
         </div>
       </div>
@@ -456,7 +306,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

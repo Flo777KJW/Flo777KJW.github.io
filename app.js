@@ -48,51 +48,6 @@
     );
   }
 
-  // Hero interactive demo switcher
-  const demos = {
-    dental: {
-      img: "dental-preview.png",
-      alt: "Превью демо-сайта ДентаЛюкс",
-      tag: "Демо · ДентаЛюкс",
-      url: "https://flo777kjw.github.io/dentalux-demo/"
-    },
-    cleaning: {
-      img: "cleaning-preview.png",
-      alt: "Превью демо-сайта ЧистоДом",
-      tag: "Демо · ЧистоДом",
-      url: "https://flo777kjw.github.io/chistodom-demo/"
-    }
-  };
-
-  const showcaseImg = document.getElementById("showcaseImg");
-  const showcaseTag = document.getElementById("showcaseTag");
-  const showcaseLink = document.getElementById("showcaseLink");
-  const showcaseOpenBtn = document.getElementById("showcaseOpenBtn");
-  const showcaseTabs = document.querySelectorAll(".showcase__tab");
-
-  function switchDemo(key) {
-    const item = demos[key];
-    if (!item || !showcaseImg) return;
-    showcaseTabs.forEach((btn) => {
-      const active = btn.dataset.demo === key;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", String(active));
-    });
-    showcaseImg.classList.add("is-switching");
-    setTimeout(() => {
-      showcaseImg.src = item.img;
-      showcaseImg.alt = item.alt;
-      if (showcaseTag) showcaseTag.textContent = item.tag;
-      if (showcaseLink) showcaseLink.href = item.url;
-      if (showcaseOpenBtn) showcaseOpenBtn.href = item.url;
-      showcaseImg.classList.remove("is-switching");
-    }, 150);
-  }
-
-  showcaseTabs.forEach((btn) => {
-    btn.addEventListener("click", () => switchDemo(btn.dataset.demo));
-  });
-
   // Cursor spotlight glow on cards
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!prefersReduced && window.matchMedia("(pointer: fine)").matches) {
@@ -139,16 +94,6 @@
     );
     sections.forEach((s) => secObs.observe(s));
   }
-
-  // FAQ accordion
-  document.querySelectorAll(".faq-item").forEach((item) => {
-    const btn = item.querySelector(".faq-q");
-    if (!btn) return;
-    btn.addEventListener("click", () => {
-      const isOpen = item.classList.toggle("is-open");
-      btn.setAttribute("aria-expanded", String(isOpen));
-    });
-  });
 
   // Dynamic plan selection for contact form
   const plans = {
