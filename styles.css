@@ -58,32 +58,23 @@ button, input, textarea, select { font: inherit; }
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.28;
-  will-change: transform;
+  opacity: 0.42;
 }
 
 .orb--1 {
-  width: 540px;
-  height: 540px;
-  top: -190px;
-  left: -100px;
-  background: radial-gradient(circle, rgba(96, 165, 250, 0.6), transparent 70%);
-  animation: orbDrift 18s ease-in-out infinite alternate;
+  width: 780px;
+  height: 780px;
+  top: -280px;
+  left: -180px;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.28) 0%, rgba(96, 165, 250, 0.08) 38%, transparent 70%);
 }
 
 .orb--2 {
-  width: 480px;
-  height: 480px;
-  top: 80px;
-  right: -130px;
-  background: radial-gradient(circle, rgba(129, 140, 248, 0.5), transparent 70%);
-  animation: orbDrift 22s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes orbDrift {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(40px, 30px, 0) scale(1.07); }
+  width: 720px;
+  height: 720px;
+  top: 20px;
+  right: -200px;
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.24) 0%, rgba(129, 140, 248, 0.06) 38%, transparent 70%);
 }
 
 .scroll-progress {
@@ -328,8 +319,7 @@ button, input, textarea, select { font: inherit; }
 }
 
 .metric {
-  background: var(--surface);
-  backdrop-filter: blur(14px);
+  background: #101520;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 22px 24px;
@@ -399,8 +389,7 @@ button, input, textarea, select { font: inherit; }
 .cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 
 .case-card {
-  background: var(--surface);
-  backdrop-filter: blur(14px);
+  background: #101520;
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   overflow: hidden;
@@ -499,8 +488,7 @@ button, input, textarea, select { font: inherit; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 
 .card {
-  background: var(--surface);
-  backdrop-filter: blur(14px);
+  background: #101520;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 28px;
@@ -555,8 +543,7 @@ button, input, textarea, select { font: inherit; }
 
 /* Contact Box */
 .cta-box {
-  background: linear-gradient(135deg, rgba(24, 34, 56, 0.85) 0%, rgba(14, 18, 28, 0.92) 70%);
-  backdrop-filter: blur(18px);
+  background: linear-gradient(135deg, #162236 0%, #101520 70%);
   border: 1px solid rgba(147, 197, 253, 0.26);
   border-radius: var(--radius-xl);
   padding: 46px;
