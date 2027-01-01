@@ -1,16 +1,13 @@
 (function () {
   const cfg = window.STUDIO_CONFIG || {};
-  const tgUrl = `https://t.me/${cfg.telegramUsername || "silentstudio_web"}`;
+  const contactEmail = cfg.email || "sadyrev.art@gmail.com";
 
   document.querySelectorAll("[data-studio]").forEach((el) => {
     el.textContent = cfg.studioName || "SilentStudio";
   });
-  document.querySelectorAll("[data-tg-link]").forEach((el) => {
-    el.href = tgUrl;
-  });
   document.querySelectorAll("[data-email-link]").forEach((el) => {
-    el.href = `mailto:${cfg.email || "sadyrev.art@gmail.com"}`;
-    el.textContent = cfg.email || "sadyrev.art@gmail.com";
+    el.href = `mailto:${contactEmail}`;
+    el.textContent = contactEmail;
   });
 
   // Scroll progress & header state
@@ -310,11 +307,9 @@
       const p = document.createElement("div");
       p.textContent = message;
       const link = document.createElement("a");
-      link.href = `${tgUrl}?text=${encodeURIComponent(fallbackText)}`;
-      link.target = "_blank";
-      link.rel = "noopener";
+      link.href = `mailto:${contactEmail}?subject=${encodeURIComponent(`Заявка (${cfg.studioName || "SilentStudio"})`)}&body=${encodeURIComponent(fallbackText)}`;
       link.className = "btn btn--ghost btn--sm";
-      link.textContent = "Написать в Telegram";
+      link.textContent = `Написать на ${contactEmail}`;
       statusBox.append(p, link);
       statusBox.hidden = false;
     }
@@ -353,7 +348,7 @@
       }
       if (contact.length < 5) {
         form.contact.classList.add("is-invalid");
-        contactErr.textContent = "Укажите @telegram или номер телефона для связи.";
+        contactErr.textContent = "Укажите почту или номер телефона для связи.";
         valid = false;
       }
       if (!valid) {
@@ -379,7 +374,7 @@
       const accessKey = (cfg.web3formsKey || "").trim();
       if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
         showStatusError(
-          "Онлайн-форма временно не подключена. Отправьте заявку напрямую в Telegram — текст уже заполнен:",
+          "Онлайн-форма временно не подключена. Отправьте заявку напрямую на почту — текст уже заполнен:",
           text
         );
         return;
@@ -409,7 +404,7 @@
         form.reset();
       } catch {
         showStatusError(
-          "Не удалось отправить заявку через форму. Напишите напрямую в Telegram — ваш текст уже подготовлен:",
+          "Не удалось отправить заявку через форму. Напишите напрямую на почту — ваш текст уже подготовлен:",
           text
         );
       } finally {
