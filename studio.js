@@ -318,10 +318,33 @@
       link.href = `mailto:${contactEmail}?subject=${encodeURIComponent(`Заявка (${cfg.studioName || "SilentStudio"})`)}&body=${encodeURIComponent(fallbackText)}`;
       link.className = "mail-fallback";
       link.textContent = `Написать на ${contactEmail}`;
-      statusBox.append(p, link);
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.className = "copy-inquiry";
+      copy.textContent = "Скопировать заявку";
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(fallbackText);
+          copy.textContent = "Заявка скопирована";
+        } catch {
+          const draft = document.createElement("textarea");
+          draft.readOnly = true;
+          draft.className = "input";
+          draft.rows = 6;
+          draft.setAttribute("aria-label", "Текст заявки для копирования");
+          draft.value = fallbackText;
+          copy.replaceWith(draft);
+          draft.focus();
+          draft.select();
+        }
+      });
+      statusBox.append(p, link, copy);
       statusBox.hidden = false;
     }
 
+    form.niche.addEventListener("input", clearStatus);
+    planSelect.addEventListener("change", clearStatus);
+    document.querySelectorAll("[data-plan]").forEach(el => el.addEventListener("click", clearStatus));
     form.name.addEventListener("input", () => {
       form.name.classList.remove("is-invalid");
       form.name.removeAttribute("aria-invalid");
@@ -436,6 +459,9 @@
         );
       } finally {
         clearTimeout(timeout);
+        if (form.contains(document.activeElement) || document.activeElement === document.body) {
+          statusBox.scrollIntoView({block: "nearest", behavior: "instant"});
+        }
         btn.disabled = false;
         applyPlan(planSelect.value);
       }

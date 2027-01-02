@@ -416,6 +416,9 @@ option{background:#101939;color:white}
 .form__consent a{color:white;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#ffffff75;transition:color .25s,text-decoration-color .25s}
 .form__status{margin-top:14px;font-size:15px}
 .form__status a{display:inline-block;margin-top:10px;overflow-wrap:anywhere;max-width:100%;text-decoration:underline}
+.copy-inquiry{display:block;color:#fff;border:1px solid #ffffff54;background:#ffffff0d;border-radius:22px;margin-top:12px;padding:10px 18px;font-weight:650;transition:background-color .2s}
+.copy-inquiry:is(:hover,:focus-visible){background-color:#ffffff21}
+.form__status textarea.input{height:auto;resize:vertical;margin-top:12px}
 .hidden-hp{display:none}
 .toast{position:fixed;z-index:11;bottom:18px;left:50%;transform:translate(-50%,16px);background:white;color:#0b1434;box-shadow:0 12px 30px #030c2e55;padding:16px 21px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .32s,transform .42s var(--ease)}
 .toast.is-visible{opacity:1;transform:translate(-50%,0)}
