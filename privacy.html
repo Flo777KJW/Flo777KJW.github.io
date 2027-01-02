@@ -2,36 +2,22 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Политика конфиденциальности — SilentStudio</title>
   <meta name="robots" content="noindex, follow" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="studio.css?v=6" />
 </head>
-<body>
-  <div class="bg-scene" aria-hidden="true">
-    <div class="bg-grid"></div>
-    <div class="orb orb--1"></div>
-    <div class="orb orb--2"></div>
-  </div>
-
-  <div class="header-wrap">
-    <header class="header">
-      <div class="header__inner">
-        <a href="index.html" class="logo">
-          <span class="logo__mark">SS</span>
-          <span>SilentStudio</span>
-        </a>
-        <div class="header__actions">
-          <a href="index.html" class="btn btn--ghost btn--sm">На главную</a>
-        </div>
-      </div>
-    </header>
-  </div>
-
-  <main>
+<body class="policy">
+  <header class="pinned"><div class="container bar">
+    <a class="logo" href="index.html"><svg viewBox="0 0 42 36" width="39" height="34" fill="currentColor" aria-hidden="true"><path d="M1 17 11 2h30L35 11H16l-4 6zm40 2L31 34H1l6-9h19l4-6zM17 14h12l-4 8H13z"/></svg>SilentStudio</a>
+    <a class="talk" href="index.html">На главную <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div></header>
+  <main class="container">
     <section class="section legal-page">
-      <div class="container">
+      <div>
         <div class="legal-card">
           <span class="eyebrow">152-ФЗ · Персональные данные</span>
           <h1>Политика конфиденциальности</h1>
@@ -47,13 +33,13 @@
           <p>Данные используются исключительно для связи с вами по вашей заявке, подготовки бесплатного концепта первого экрана, расчёта стоимости и обсуждения разработки или поддержки сайта. Рассылка спама и передача данных третьим лицам в рекламных целях не осуществляются.</p>
 
           <h2>4. Хранение и защита данных</h2>
-          <p>Персональные данные хранятся не дольше, чем этого требуют цели общения по заявке. Сайт работает по защищённому протоколу HTTPS. При подключении в будущем систем веб-аналитики (например, Яндекс Метрики) могут использоваться технические файлы cookie для оценки посещаемости.</p>
+          <p>Заявка передаётся через сервис Web3Forms на электронную почту разработчика. Персональные данные хранятся не дольше, чем этого требуют цели общения по заявке. Сайт работает по защищённому протоколу HTTPS. При подключении в будущем систем веб-аналитики (например, Яндекс Метрики) могут использоваться технические файлы cookie для оценки посещаемости.</p>
 
           <h2>5. Права пользователя</h2>
           <p>Вы вправе в любой момент запросить уточнение, блокировку или полное удаление своих персональных данных, отправив письмо на <a href="mailto:sadyrev.art@gmail.com">sadyrev.art@gmail.com</a> с темой «Удаление персональных данных».</p>
 
           <div class="legal-foot">
-            <a href="index.html" class="btn btn--primary btn--sm">Вернуться на главную</a>
+            <a href="index.html" class="btn action">Вернуться на главную</a>
           </div>
         </div>
       </div>
@@ -62,7 +48,7 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <div>© 2026 SilentStudio · Работаю удалённо по всей РФ</div>
+      <div>© 2027 SilentStudio · Работаю удалённо по всей РФ</div>
       <div class="footer__links">
         <a href="index.html">Главная</a>
         <a href="mailto:sadyrev.art@gmail.com">sadyrev.art@gmail.com</a>
